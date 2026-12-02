@@ -1,0 +1,6 @@
+{
+  "name": "W17 — Conteúdo Gamer | Curiosidades",
+  "description": "Biosite oficial W17 — Conteúdo gamer, curiosidades, gameplays, transmissões ao vivo e redes sociais.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

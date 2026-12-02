@@ -1,0 +1,2188 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>W17 — Conteúdo Gamer | Curiosidades</title>
+    <meta name="description" content="Biosite oficial W17 — Conteúdo gamer, curiosidades, gameplays, transmissões ao vivo e redes sociais." />
+    <meta property="og:title" content="W17 — Conteúdo Gamer | Curiosidades" />
+    <meta property="og:description" content="Biosite oficial W17 — Conteúdo gamer, curiosidades, gameplays, transmissões ao vivo e redes sociais." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#050507" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Outfit:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg-void: #050507;
+        --bg-piano: #0a0a0f;
+        --bg-glass: rgba(12, 12, 18, 0.74);
+        --red-core: #ff1a2b;
+        --red-deep: #9e0012;
+        --red-glow: rgba(255, 26, 43, 0.55);
+        --silver-hi: #f2f5f8;
+        --silver-mid: #b6c0cc;
+        --silver-lo: #6c7684;
+        --border-metal: rgba(215, 224, 236, 0.14);
+        --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background-color: var(--bg-void);
+        color: var(--silver-hi);
+        overflow-x: clip;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      body {
+        min-height: 100dvh;
+        font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+        background-color: var(--bg-void);
+        color: var(--silver-hi);
+        overflow-x: clip;
+        position: relative;
+        line-height: 1.5;
+        selection-background-color: rgba(255, 26, 43, 0.35);
+      }
+
+      ::selection {
+        background: rgba(255, 26, 43, 0.35);
+        color: #ffffff;
+      }
+
+      /* =========================================================
+         PRELOADER W17
+      ========================================================= */
+      #w17-preloader {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background:
+          radial-gradient(circle at 50% 50%, rgba(255, 26, 43, 0.16) 0%, rgba(5, 5, 7, 0.98) 55%),
+          #040406;
+        transition: opacity 0.65s var(--ease-out-expo), transform 0.65s var(--ease-out-expo), visibility 0.65s;
+      }
+
+      #w17-preloader.is-done {
+        opacity: 0;
+        transform: scale(1.06);
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      .preloader-lockup {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .preloader-letters {
+        font-family: 'Chakra Petch', sans-serif;
+        font-weight: 700;
+        font-size: clamp(3.25rem, 11vw, 5.25rem);
+        letter-spacing: 0.18em;
+        padding-left: 0.18em;
+        line-height: 1;
+        background: linear-gradient(180deg, #ffffff 0%, #d4dce6 46%, #7d8694 78%, #eef2f7 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        filter: drop-shadow(0 0 18px rgba(255, 26, 43, 0.72)) drop-shadow(0 8px 18px rgba(0, 0, 0, 0.95));
+        animation: preloaderPulse 0.9s var(--ease-out-expo) both;
+      }
+
+      .preloader-bar {
+        width: 140px;
+        height: 2px;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 999px;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .preloader-bar::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        width: 55%;
+        background: linear-gradient(90deg, transparent, var(--red-core), #ff808b, transparent);
+        box-shadow: 0 0 12px var(--red-core);
+        animation: preloaderSweep 0.85s ease-in-out infinite;
+      }
+
+      @keyframes preloaderPulse {
+        0% {
+          opacity: 0;
+          transform: scale(0.84) translateY(8px);
+          filter: drop-shadow(0 0 2px rgba(255, 26, 43, 0.2));
+        }
+        60% {
+          opacity: 1;
+          transform: scale(1.03) translateY(0);
+          filter: drop-shadow(0 0 28px rgba(255, 26, 43, 0.85));
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+          filter: drop-shadow(0 0 20px rgba(255, 26, 43, 0.72));
+        }
+      }
+
+      @keyframes preloaderSweep {
+        0% {
+          transform: translateX(-120%);
+        }
+        100% {
+          transform: translateX(240%);
+        }
+      }
+
+      /* =========================================================
+         SCROLL PROGRESS BAR
+      ========================================================= */
+      #scroll-progress-track {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        z-index: 60;
+        background: rgba(255, 255, 255, 0.04);
+        pointer-events: none;
+      }
+
+      #scroll-progress-bar {
+        height: 100%;
+        width: 100%;
+        transform-origin: left center;
+        transform: scaleX(0);
+        background: linear-gradient(90deg, #7a000d 0%, #ff1a2b 55%, #ff707c 100%);
+        box-shadow: 0 0 12px rgba(255, 26, 43, 0.85), 0 0 4px rgba(255, 112, 124, 0.9);
+        will-change: transform;
+      }
+
+      /* =========================================================
+         BACKGROUND MOTION GRAPHICS & ATMOSPHERE
+      ========================================================= */
+      .bg-atmosphere {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        overflow: hidden;
+        background:
+          radial-gradient(ellipse 80% 55% at 50% 10%, rgba(165, 6, 20, 0.22) 0%, rgba(20, 4, 7, 0.14) 45%, transparent 75%),
+          radial-gradient(ellipse 70% 50% at 15% 65%, rgba(130, 5, 18, 0.13) 0%, transparent 65%),
+          radial-gradient(ellipse 65% 50% at 85% 80%, rgba(150, 8, 22, 0.14) 0%, transparent 65%),
+          linear-gradient(180deg, #040406 0%, #07060a 50%, #040406 100%);
+      }
+
+      .smoke-plume {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(80px);
+        opacity: 0.26;
+        will-change: transform;
+      }
+
+      .smoke-plume--one {
+        width: 65vw;
+        height: 45vh;
+        top: -10%;
+        left: -12%;
+        background: radial-gradient(circle, rgba(220, 14, 34, 0.36) 0%, transparent 70%);
+        animation: smokeDriftOne 20s ease-in-out infinite alternate;
+      }
+
+      .smoke-plume--two {
+        width: 70vw;
+        height: 50vh;
+        bottom: 5%;
+        right: -18%;
+        background: radial-gradient(circle, rgba(185, 10, 28, 0.3) 0%, transparent 72%);
+        animation: smokeDriftTwo 24s ease-in-out infinite alternate;
+      }
+
+      .bg-vignette {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        background: radial-gradient(circle at 50% 45%, transparent 45%, rgba(3, 3, 5, 0.78) 100%);
+      }
+
+      #bg-canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        pointer-events: none;
+        display: block;
+      }
+
+      @keyframes smokeDriftOne {
+        0% {
+          transform: translate3d(0, 0, 0) scale(1);
+        }
+        100% {
+          transform: translate3d(8vw, 6vh, 0) scale(1.16);
+        }
+      }
+
+      @keyframes smokeDriftTwo {
+        0% {
+          transform: translate3d(0, 0, 0) scale(1.06);
+        }
+        100% {
+          transform: translate3d(-9vw, -5vh, 0) scale(0.94);
+        }
+      }
+
+      /* =========================================================
+         FUTURISTIC GAME HUD SIDE RAILS
+      ========================================================= */
+      .hud-rails {
+        position: fixed;
+        inset: 0;
+        z-index: 2;
+        pointer-events: none;
+      }
+
+      .hud-corner {
+        position: absolute;
+        width: 22px;
+        height: 22px;
+        opacity: 0.55;
+      }
+
+      .hud-corner--tl {
+        top: 16px;
+        left: 14px;
+        border-top: 1.5px solid rgba(255, 26, 43, 0.7);
+        border-left: 1.5px solid rgba(215, 224, 236, 0.35);
+      }
+
+      .hud-corner--tr {
+        top: 16px;
+        right: 14px;
+        border-top: 1.5px solid rgba(255, 26, 43, 0.7);
+        border-right: 1.5px solid rgba(215, 224, 236, 0.35);
+      }
+
+      .hud-corner--bl {
+        bottom: 16px;
+        left: 14px;
+        border-bottom: 1.5px solid rgba(255, 26, 43, 0.7);
+        border-left: 1.5px solid rgba(215, 224, 236, 0.35);
+      }
+
+      .hud-corner--br {
+        bottom: 16px;
+        right: 14px;
+        border-bottom: 1.5px solid rgba(255, 26, 43, 0.7);
+        border-right: 1.5px solid rgba(215, 224, 236, 0.35);
+      }
+
+      .hud-side-track {
+        display: none;
+      }
+
+      @media (min-width: 768px) {
+        .hud-corner {
+          width: 30px;
+          height: 30px;
+        }
+        .hud-corner--tl,
+        .hud-corner--bl {
+          left: 26px;
+        }
+        .hud-corner--tr,
+        .hud-corner--br {
+          right: 26px;
+        }
+
+        .hud-side-track {
+          display: block;
+          position: absolute;
+          top: 50%;
+          width: 12px;
+          height: 240px;
+          transform: translateY(-50%);
+          opacity: 0.45;
+        }
+
+        .hud-side-track--left {
+          left: 26px;
+          border-left: 1px solid rgba(215, 224, 236, 0.22);
+        }
+
+        .hud-side-track--right {
+          right: 26px;
+          border-right: 1px solid rgba(215, 224, 236, 0.22);
+        }
+
+        .hud-side-track::before,
+        .hud-side-track::after {
+          content: '';
+          position: absolute;
+          width: 8px;
+          height: 1.5px;
+          background: var(--red-core);
+          box-shadow: 0 0 8px var(--red-core);
+        }
+
+        .hud-side-track--left::before,
+        .hud-side-track--left::after {
+          left: 0;
+        }
+
+        .hud-side-track--right::before,
+        .hud-side-track--right::after {
+          right: 0;
+        }
+
+        .hud-side-track::before {
+          top: 0;
+        }
+        .hud-side-track::after {
+          bottom: 0;
+        }
+
+        .hud-side-indicator {
+          position: absolute;
+          width: 3px;
+          height: 28px;
+          background: linear-gradient(180deg, transparent, var(--red-core), transparent);
+          box-shadow: 0 0 10px var(--red-core);
+          top: 0;
+          will-change: transform;
+        }
+
+        .hud-side-track--left .hud-side-indicator {
+          left: -2px;
+        }
+
+        .hud-side-track--right .hud-side-indicator {
+          right: -2px;
+        }
+      }
+
+      /* =========================================================
+         MAIN CONTENT SHELL
+      ========================================================= */
+      .page-shell {
+        position: relative;
+        z-index: 10;
+        width: 100%;
+        max-width: 720px;
+        margin: 0 auto;
+        padding: clamp(3rem, 7vh, 5.25rem) clamp(1.1rem, 4.5vw, 2rem) 2.5rem;
+      }
+
+      /* =========================================================
+         HERO SECTION & FLOATING 3D LOGO (NO BOX / NO CARD)
+      ========================================================= */
+      .hero {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        perspective: 1100px;
+        margin-bottom: clamp(2.5rem, 6vh, 4rem);
+      }
+
+      .logo-parallax-layer {
+        will-change: transform;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        width: 100%;
+      }
+
+      .logo-stage {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transform-style: preserve-3d;
+        opacity: 0;
+        transform: scale(1.22) translate3d(0, 18px, -70px);
+        transition:
+          opacity 0.95s var(--ease-out-expo),
+          transform 1.15s var(--ease-out-expo);
+      }
+
+      body.is-ready .logo-stage {
+        opacity: 1;
+        transform: scale(1) translate3d(0, 0, 0);
+      }
+
+      .logo-crimson-aura {
+        position: absolute;
+        width: 120%;
+        height: 120%;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 22, 42, 0.56) 0%,
+          rgba(190, 8, 24, 0.28) 38%,
+          rgba(120, 0, 16, 0.08) 62%,
+          transparent 75%
+        );
+        filter: blur(26px);
+        pointer-events: none;
+        animation: auraBreathe 4.2s ease-in-out infinite;
+        z-index: 0;
+      }
+
+      .logo-float-wrap {
+        position: relative;
+        z-index: 1;
+        display: inline-block;
+        animation: logoFloat3D 6s ease-in-out infinite;
+        will-change: transform;
+      }
+
+      .logo-img {
+        display: block;
+        width: clamp(210px, 56vw, 350px);
+        height: auto;
+        max-width: 100%;
+        object-fit: contain;
+        user-select: none;
+        -webkit-user-drag: none;
+        filter: drop-shadow(0 0 18px rgba(255, 24, 42, 0.42)) drop-shadow(0 18px 28px rgba(0, 0, 0, 0.92));
+      }
+
+      /* Periodic specular gleam over the logo silhouette only */
+      .logo-sheen {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        -webkit-mask-image: url('https://i.postimg.cc/YCL9gCPs/A33A2734-50D0-49A5-8F24-2B2BD959E8AC.png');
+        mask-image: url('https://i.postimg.cc/YCL9gCPs/A33A2734-50D0-49A5-8F24-2B2BD959E8AC.png');
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        overflow: hidden;
+      }
+
+      .logo-sheen::before {
+        content: '';
+        position: absolute;
+        top: -25%;
+        left: -65%;
+        width: 48%;
+        height: 150%;
+        background: linear-gradient(
+          105deg,
+          transparent 0%,
+          rgba(255, 255, 255, 0.08) 35%,
+          rgba(255, 255, 255, 0.72) 50%,
+          rgba(255, 110, 120, 0.35) 58%,
+          transparent 75%
+        );
+        transform: skewX(-22deg);
+        animation: logoSweep 5.2s ease-in-out infinite;
+      }
+
+      .logo-fallback {
+        display: none;
+        font-family: 'Chakra Petch', sans-serif;
+        font-weight: 700;
+        font-size: clamp(4rem, 15vw, 6.2rem);
+        letter-spacing: 0.14em;
+        background: linear-gradient(180deg, #ffffff 0%, #c8d2de 48%, #7b8492 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        filter: drop-shadow(0 0 24px rgba(255, 26, 43, 0.65));
+      }
+
+      @keyframes auraBreathe {
+        0%,
+        100% {
+          opacity: 0.78;
+          transform: translate(-50%, -50%) scale(0.96);
+        }
+        50% {
+          opacity: 1;
+          transform: translate(-50%, -50%) scale(1.06);
+        }
+      }
+
+      @keyframes logoFloat3D {
+        0%,
+        100% {
+          transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(-1.6deg);
+        }
+        25% {
+          transform: translate3d(0, -8px, 10px) rotateX(2deg) rotateY(1.2deg);
+        }
+        50% {
+          transform: translate3d(0, -13px, 14px) rotateX(-1deg) rotateY(2deg);
+        }
+        75% {
+          transform: translate3d(0, -6px, 8px) rotateX(-2deg) rotateY(-0.8deg);
+        }
+      }
+
+      @keyframes logoSweep {
+        0%,
+        52% {
+          transform: translateX(-140%) skewX(-22deg);
+          opacity: 0;
+        }
+        62% {
+          opacity: 1;
+        }
+        86% {
+          transform: translateX(380%) skewX(-22deg);
+          opacity: 0.9;
+        }
+        100% {
+          transform: translateX(380%) skewX(-22deg);
+          opacity: 0;
+        }
+      }
+
+      .hero-tagline {
+        margin-top: 1.4rem;
+        font-family: 'Chakra Petch', sans-serif;
+        font-weight: 700;
+        font-size: clamp(1rem, 3.6vw, 1.48rem);
+        letter-spacing: 0.14em;
+        line-height: 1.35;
+        text-wrap: balance;
+        background: linear-gradient(180deg, #ffffff 0%, #d7dfe9 48%, #7e8896 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 14px rgba(255, 26, 43, 0.25));
+        opacity: 0;
+        transform: translateY(18px);
+        transition: opacity 0.8s var(--ease-out-expo) 0.18s, transform 0.8s var(--ease-out-expo) 0.18s;
+      }
+
+      body.is-ready .hero-tagline {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .hero-tagline .sep {
+        display: inline-block;
+        margin: 0 0.35em;
+        color: var(--red-core);
+        -webkit-text-fill-color: var(--red-core);
+        text-shadow: 0 0 14px rgba(255, 26, 43, 0.95);
+      }
+
+      .hero-divider {
+        width: 140px;
+        height: 1px;
+        margin: 1.25rem auto 1.15rem;
+        background: linear-gradient(90deg, transparent, rgba(255, 26, 43, 0.9), transparent);
+        box-shadow: 0 0 12px rgba(255, 26, 43, 0.65);
+        opacity: 0;
+        transform: scaleX(0.3);
+        transition: opacity 0.8s var(--ease-out-expo) 0.28s, transform 0.8s var(--ease-out-expo) 0.28s;
+      }
+
+      body.is-ready .hero-divider {
+        opacity: 1;
+        transform: scaleX(1);
+      }
+
+      .hero-cta-cue {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.65rem;
+        text-decoration: none;
+        color: var(--silver-mid);
+        cursor: pointer;
+        padding: 0.45rem 0.9rem;
+        border-radius: 12px;
+        opacity: 0;
+        transform: translateY(16px);
+        transition:
+          opacity 0.8s var(--ease-out-expo) 0.36s,
+          transform 0.8s var(--ease-out-expo) 0.36s,
+          color 0.2s ease;
+      }
+
+      body.is-ready .hero-cta-cue {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .hero-cta-cue:hover,
+      .hero-cta-cue:focus-visible {
+        color: #ffffff;
+        outline: none;
+      }
+
+      .hero-cta-cue:focus-visible {
+        box-shadow: 0 0 0 2px rgba(255, 26, 43, 0.8);
+      }
+
+      .hero-cta-label {
+        font-family: 'Chakra Petch', sans-serif;
+        font-weight: 600;
+        font-size: clamp(0.78rem, 2.5vw, 0.92rem);
+        letter-spacing: 0.28em;
+        padding-left: 0.28em;
+        color: #d6dee8;
+        text-shadow: 0 0 12px rgba(255, 26, 43, 0.45);
+      }
+
+      .scroll-arrow-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        animation: arrowBounce 1.85s ease-in-out infinite;
+      }
+
+      .scroll-arrow-svg {
+        width: 24px;
+        height: 24px;
+        filter: drop-shadow(0 0 8px rgba(255, 26, 43, 0.85));
+      }
+
+      @keyframes arrowBounce {
+        0%,
+        100% {
+          transform: translateY(0);
+          opacity: 0.82;
+        }
+        50% {
+          transform: translateY(7px);
+          opacity: 1;
+        }
+      }
+
+      /* =========================================================
+         SOCIAL CARDS — 3D DARK GLASSMORPHISM & METALLIC BEVEL
+      ========================================================= */
+      .cards-section {
+        position: relative;
+        width: 100%;
+        max-width: 590px;
+        margin: 0 auto;
+        perspective: 1300px;
+      }
+
+      .cards-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 1.2rem;
+      }
+
+      .card-reveal {
+        opacity: 0;
+        will-change: transform, opacity;
+        transition:
+          opacity 0.78s var(--ease-out-expo),
+          transform 0.88s var(--ease-out-expo);
+      }
+
+      .card-reveal[data-side='left'] {
+        transform: translate3d(-44px, 28px, -60px) rotateY(10deg) scale(0.94);
+      }
+
+      .card-reveal[data-side='right'] {
+        transform: translate3d(44px, 28px, -60px) rotateY(-10deg) scale(0.94);
+      }
+
+      .card-reveal.is-visible {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) rotateY(0deg) scale(1);
+      }
+
+      .social-card {
+        --rx: 0deg;
+        --ry: 0deg;
+        --mx: 50%;
+        --my: 50%;
+        --accent-rgb: 255, 26, 43;
+        --border-glow: rgba(255, 26, 43, 0.45);
+
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        min-height: 84px;
+        padding: 1.05rem 1.2rem;
+        border-radius: 18px;
+        text-decoration: none;
+        color: var(--silver-hi);
+        overflow: hidden;
+        cursor: pointer;
+        transform-style: preserve-3d;
+        transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(0);
+        transition:
+          transform 0.18s var(--ease-out-expo),
+          box-shadow 0.25s ease,
+          border-color 0.25s ease;
+
+        /* Dark piano glassmorphism + metallic bevel */
+        background:
+          linear-gradient(155deg, rgba(24, 25, 34, 0.84) 0%, rgba(10, 10, 15, 0.92) 52%, rgba(7, 7, 10, 0.96) 100%);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid rgba(255, 255, 255, 0.11);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.16),
+          inset 0 -1px 0 rgba(0, 0, 0, 0.75),
+          0 16px 34px -12px rgba(0, 0, 0, 0.92),
+          0 0 0 1px rgba(var(--accent-rgb), 0.16),
+          0 0 24px -10px rgba(var(--accent-rgb), 0.35);
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      /* Dynamic pointer spotlight & metallic border glow */
+      .social-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: radial-gradient(
+          320px circle at var(--mx) var(--my),
+          rgba(var(--accent-rgb), 0.22),
+          rgba(255, 255, 255, 0.06) 35%,
+          transparent 68%
+        );
+        opacity: 0;
+        transition: opacity 0.25s ease;
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      /* Periodic metallic diagonal reflection sweep */
+      .social-card::after {
+        content: '';
+        position: absolute;
+        top: -40%;
+        left: -75%;
+        width: 45%;
+        height: 180%;
+        background: linear-gradient(
+          105deg,
+          transparent 0%,
+          rgba(255, 255, 255, 0.03) 35%,
+          rgba(255, 255, 255, 0.18) 50%,
+          rgba(var(--accent-rgb), 0.12) 58%,
+          transparent 75%
+        );
+        transform: skewX(-20deg);
+        pointer-events: none;
+        z-index: 2;
+        animation: cardSheen 6.5s ease-in-out infinite;
+        animation-delay: var(--sheen-delay, 0s);
+      }
+
+      .social-card:hover::before,
+      .social-card:focus-visible::before {
+        opacity: 1;
+      }
+
+      .social-card:hover,
+      .social-card:focus-visible {
+        border-color: rgba(var(--accent-rgb), 0.65);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.28),
+          inset 0 -1px 0 rgba(0, 0, 0, 0.8),
+          0 22px 42px -12px rgba(0, 0, 0, 0.96),
+          0 0 0 1px rgba(var(--accent-rgb), 0.48),
+          0 0 34px -6px rgba(var(--accent-rgb), 0.52);
+        outline: none;
+      }
+
+      .social-card:active {
+        transform: perspective(900px) rotateX(0deg) rotateY(0deg) scale(0.974) translateY(2px);
+        box-shadow:
+          inset 0 2px 6px rgba(0, 0, 0, 0.85),
+          0 8px 18px -8px rgba(0, 0, 0, 0.95),
+          0 0 20px -4px rgba(var(--accent-rgb), 0.45);
+      }
+
+      @keyframes cardSheen {
+        0%,
+        62% {
+          transform: translateX(-140%) skewX(-20deg);
+          opacity: 0;
+        }
+        72% {
+          opacity: 1;
+        }
+        92% {
+          transform: translateX(460%) skewX(-20deg);
+          opacity: 0.7;
+        }
+        100% {
+          transform: translateX(460%) skewX(-20deg);
+          opacity: 0;
+        }
+      }
+
+      /* Platform Themes */
+      .social-card--instagram {
+        --accent-rgb: 225, 48, 108;
+        --sheen-delay: 0s;
+      }
+
+      .social-card--tiktok {
+        --accent-rgb: 37, 244, 238;
+        --sheen-delay: 1.1s;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.16),
+          inset 0 -1px 0 rgba(0, 0, 0, 0.75),
+          0 16px 34px -12px rgba(0, 0, 0, 0.92),
+          0 0 0 1px rgba(37, 244, 238, 0.2),
+          -4px 0 20px -10px rgba(37, 244, 238, 0.35),
+          4px 0 20px -10px rgba(254, 44, 85, 0.35);
+      }
+
+      .social-card--tiktok:hover,
+      .social-card--tiktok:focus-visible {
+        border-color: rgba(254, 44, 85, 0.6);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.28),
+          0 22px 42px -12px rgba(0, 0, 0, 0.96),
+          0 0 0 1px rgba(37, 244, 238, 0.45),
+          -8px 0 28px -6px rgba(37, 244, 238, 0.48),
+          8px 0 28px -6px rgba(254, 44, 85, 0.48);
+      }
+
+      .social-card--youtube {
+        --accent-rgb: 255, 22, 22;
+        --sheen-delay: 2.2s;
+      }
+
+      .social-card--twitch {
+        --accent-rgb: 145, 70, 255;
+        --sheen-delay: 3.3s;
+      }
+
+      .social-card--livepix {
+        --accent-rgb: 82, 171, 213;
+        --sheen-delay: 4.4s;
+        background:
+          linear-gradient(145deg, rgba(16, 28, 38, 0.88) 0%, rgba(10, 12, 18, 0.94) 55%, rgba(6, 8, 12, 0.98) 100%);
+        animation: livepixPulse 2.8s ease-in-out infinite;
+      }
+
+      @keyframes livepixPulse {
+        0%,
+        100% {
+          box-shadow:
+            inset 0 1px 0 rgba(189, 223, 239, 0.26),
+            inset 0 -1px 0 rgba(0, 0, 0, 0.8),
+            0 16px 34px -12px rgba(0, 0, 0, 0.94),
+            0 0 0 1px rgba(82, 171, 213, 0.38),
+            0 0 22px -6px rgba(82, 171, 213, 0.42);
+        }
+        50% {
+          box-shadow:
+            inset 0 1px 0 rgba(189, 223, 239, 0.42),
+            inset 0 -1px 0 rgba(0, 0, 0, 0.8),
+            0 18px 40px -10px rgba(0, 0, 0, 0.96),
+            0 0 0 1.5px rgba(82, 171, 213, 0.72),
+            0 0 38px -2px rgba(82, 171, 213, 0.66);
+        }
+      }
+
+      /* 3D Icon Pedestal */
+      .card-icon-wrap {
+        position: relative;
+        z-index: 3;
+        flex-shrink: 0;
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.09) 0%, rgba(12, 12, 18, 0.85) 100%);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow:
+          inset 0 1px 1px rgba(255, 255, 255, 0.24),
+          inset 0 -3px 6px rgba(0, 0, 0, 0.85),
+          0 8px 18px rgba(0, 0, 0, 0.75);
+        transform: translateZ(20px);
+        transition: transform 0.22s var(--ease-out-expo), box-shadow 0.22s ease;
+      }
+
+      .social-card:hover .card-icon-wrap {
+        transform: translateZ(30px) scale(1.06);
+        box-shadow:
+          inset 0 1px 2px rgba(255, 255, 255, 0.35),
+          inset 0 -3px 6px rgba(0, 0, 0, 0.85),
+          0 12px 24px rgba(0, 0, 0, 0.85),
+          0 0 18px -4px rgba(var(--accent-rgb), 0.58);
+      }
+
+      .platform-svg {
+        width: 34px;
+        height: 34px;
+        display: block;
+        filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.7));
+      }
+
+      /* Card Copy */
+      .card-body {
+        position: relative;
+        z-index: 3;
+        flex: 1;
+        min-width: 0;
+        transform: translateZ(14px);
+      }
+
+      .card-title {
+        font-family: 'Chakra Petch', sans-serif;
+        font-weight: 700;
+        font-size: clamp(1.05rem, 3.2vw, 1.24rem);
+        letter-spacing: 0.1em;
+        line-height: 1.2;
+        background: linear-gradient(180deg, #ffffff 0%, #dbe2eb 58%, #9aa4b2 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        margin-bottom: 0.22rem;
+      }
+
+      .card-desc {
+        font-size: clamp(0.84rem, 2.5vw, 0.94rem);
+        font-weight: 400;
+        color: #b7c0cc;
+        line-height: 1.4;
+      }
+
+      /* 3D Metallic Action Arrow */
+      .card-arrow {
+        position: relative;
+        z-index: 3;
+        flex-shrink: 0;
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(10, 10, 14, 0.9));
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.16),
+          0 4px 10px rgba(0, 0, 0, 0.7);
+        color: #d6dee8;
+        transform: translateZ(16px);
+        transition: transform 0.22s var(--ease-out-expo), color 0.2s ease, border-color 0.2s ease;
+      }
+
+      .social-card:hover .card-arrow,
+      .social-card:focus-visible .card-arrow {
+        transform: translateZ(24px) translateX(4px);
+        color: #ffffff;
+        border-color: rgba(var(--accent-rgb), 0.7);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.28),
+          0 0 14px -2px rgba(var(--accent-rgb), 0.65);
+      }
+
+      .card-arrow svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      /* =========================================================
+         BACK TO TOP BUTTON (3D METALLIC)
+      ========================================================= */
+      #back-to-top {
+        position: fixed;
+        right: clamp(1rem, 3.5vw, 1.75rem);
+        bottom: clamp(1.1rem, 3.5vh, 1.75rem);
+        z-index: 50;
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        border: 1px solid rgba(215, 224, 236, 0.24);
+        background: linear-gradient(145deg, #1b1d26 0%, #0b0c10 55%, #060609 100%);
+        color: var(--silver-hi);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow:
+          inset 0 1px 1px rgba(255, 255, 255, 0.28),
+          inset 0 -2px 4px rgba(0, 0, 0, 0.9),
+          0 10px 24px rgba(0, 0, 0, 0.85),
+          0 0 16px -6px rgba(255, 26, 43, 0.45);
+        opacity: 0;
+        transform: translateY(14px) scale(0.92);
+        pointer-events: none;
+        transition:
+          opacity 0.28s ease,
+          transform 0.28s var(--ease-out-expo),
+          border-color 0.2s ease,
+          box-shadow 0.2s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      #back-to-top.is-shown {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        pointer-events: auto;
+      }
+
+      #back-to-top:hover,
+      #back-to-top:focus-visible {
+        border-color: rgba(255, 26, 43, 0.78);
+        box-shadow:
+          inset 0 1px 1px rgba(255, 255, 255, 0.36),
+          0 12px 28px rgba(0, 0, 0, 0.95),
+          0 0 22px rgba(255, 26, 43, 0.65);
+        transform: translateY(-2px) scale(1.04);
+        outline: none;
+      }
+
+      #back-to-top:active {
+        transform: scale(0.95);
+      }
+
+      /* =========================================================
+         FOOTER
+      ========================================================= */
+      .site-footer {
+        position: relative;
+        z-index: 10;
+        width: 100%;
+        max-width: 720px;
+        margin: clamp(3rem, 7vh, 4.5rem) auto 0;
+        padding: 0 clamp(1.1rem, 4.5vw, 2rem) clamp(2rem, 5vh, 3rem);
+        text-align: center;
+      }
+
+      .footer-glow-line {
+        width: 100%;
+        height: 1.5px;
+        margin-bottom: 1.75rem;
+        background: linear-gradient(
+          90deg,
+          transparent 0%,
+          rgba(255, 26, 43, 0.3) 18%,
+          rgba(255, 26, 43, 0.95) 50%,
+          rgba(255, 26, 43, 0.3) 82%,
+          transparent 100%
+        );
+        box-shadow: 0 0 14px rgba(255, 26, 43, 0.65);
+      }
+
+      .footer-brand {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.85rem;
+      }
+
+      .footer-logo {
+        height: 38px;
+        width: auto;
+        object-fit: contain;
+        opacity: 0.92;
+        filter: drop-shadow(0 0 10px rgba(255, 26, 43, 0.42));
+      }
+
+      .footer-copy {
+        font-size: 0.85rem;
+        font-weight: 400;
+        color: #9ba5b4;
+        letter-spacing: 0.03em;
+      }
+
+      /* =========================================================
+         RESPONSIVE REFINEMENTS
+      ========================================================= */
+      @media (min-width: 640px) {
+        .social-card {
+          padding: 1.2rem 1.5rem;
+          gap: 1.25rem;
+          min-height: 92px;
+        }
+        .card-icon-wrap {
+          width: 62px;
+          height: 62px;
+          border-radius: 16px;
+        }
+        .platform-svg {
+          width: 38px;
+          height: 38px;
+        }
+      }
+
+      /* =========================================================
+         REDUCED MOTION COMPLIANCE
+      ========================================================= */
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        #w17-preloader {
+          display: none !important;
+        }
+        .logo-stage,
+        .hero-tagline,
+        .hero-divider,
+        .hero-cta-cue,
+        .card-reveal {
+          opacity: 1 !important;
+          transform: none !important;
+          transition: none !important;
+        }
+        .logo-float-wrap,
+        .logo-crimson-aura,
+        .logo-sheen::before,
+        .scroll-arrow-wrap,
+        .smoke-plume,
+        .social-card::after,
+        .social-card--livepix {
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Initial W17 Preloader -->
+    <div id="w17-preloader" aria-hidden="true">
+      <div class="preloader-lockup">
+        <div class="preloader-letters">W17</div>
+        <div class="preloader-bar"></div>
+      </div>
+    </div>
+
+    <!-- Top Crimson Scroll Progress Bar -->
+    <div id="scroll-progress-track" aria-hidden="true">
+      <div id="scroll-progress-bar"></div>
+    </div>
+
+    <!-- Atmospheric Smoke & 3D Motion Graphics Canvas -->
+    <div class="bg-atmosphere" aria-hidden="true">
+      <div class="smoke-plume smoke-plume--one"></div>
+      <div class="smoke-plume smoke-plume--two"></div>
+    </div>
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+    <div class="bg-vignette" aria-hidden="true"></div>
+
+    <!-- Futuristic Gaming HUD Side Accents -->
+    <div class="hud-rails" aria-hidden="true">
+      <div class="hud-corner hud-corner--tl"></div>
+      <div class="hud-corner hud-corner--tr"></div>
+      <div class="hud-corner hud-corner--bl"></div>
+      <div class="hud-corner hud-corner--br"></div>
+      <div class="hud-side-track hud-side-track--left">
+        <div class="hud-side-indicator" id="hud-left-ind"></div>
+      </div>
+      <div class="hud-side-track hud-side-track--right">
+        <div class="hud-side-indicator" id="hud-right-ind"></div>
+      </div>
+    </div>
+
+    <!-- Main Biosite Content -->
+    <main class="page-shell">
+      <header class="hero">
+        <div class="logo-parallax-layer" id="logo-parallax">
+          <div class="logo-stage">
+            <div class="logo-crimson-aura" aria-hidden="true"></div>
+            <div class="logo-float-wrap">
+              <img
+                src="https://i.postimg.cc/YCL9gCPs/A33A2734-50D0-49A5-8F24-2B2BD959E8AC.png"
+                alt="W17"
+                class="logo-img"
+                referrerpolicy="no-referrer"
+                decoding="async"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='none'; document.getElementById('logo-fallback').style.display='block';"
+              />
+              <div class="logo-sheen" aria-hidden="true"></div>
+              <div id="logo-fallback" class="logo-fallback">W17</div>
+            </div>
+          </div>
+        </div>
+
+        <h1 class="hero-tagline">
+          CONTEÚDO GAMER<span class="sep" aria-hidden="true">|</span>CURIOSIDADES
+        </h1>
+
+        <div class="hero-divider" aria-hidden="true"></div>
+
+        <a href="#redes" class="hero-cta-cue" aria-label="Ir para nossas redes sociais">
+          <span class="hero-cta-label">NOSSAS REDES AQUI</span>
+          <span class="scroll-arrow-wrap" aria-hidden="true">
+            <svg class="scroll-arrow-svg" viewBox="0 0 24 24" fill="none">
+              <defs>
+                <linearGradient id="arrowGrad" x1="12" y1="4" x2="12" y2="20" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#f2f5f8" />
+                  <stop offset="100%" stop-color="#ff1a2b" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M6 7L12 13L18 7"
+                stroke="url(#arrowGrad)"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M6 13L12 19L18 13"
+                stroke="#ff1a2b"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+        </a>
+      </header>
+
+      <section id="redes" class="cards-section" aria-label="Redes sociais W17">
+        <div class="cards-stack">
+          <!-- 1. INSTAGRAM -->
+          <div class="card-reveal" data-side="left">
+            <a
+              class="social-card social-card--instagram"
+              href="https://www.instagram.com/wesleyw17_?evlk=YWswZGs3ajBuaWV3"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="card-icon-wrap" aria-hidden="true">
+                <svg class="platform-svg" viewBox="0 0 48 48" fill="none">
+                  <defs>
+                    <radialGradient id="igGrad3d" cx="30%" cy="107%" r="150%">
+                      <stop offset="0%" stop-color="#fdf497" />
+                      <stop offset="10%" stop-color="#fdf497" />
+                      <stop offset="45%" stop-color="#fd5949" />
+                      <stop offset="68%" stop-color="#d6249f" />
+                      <stop offset="92%" stop-color="#285AEB" />
+                    </radialGradient>
+                    <linearGradient id="igGloss" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.48" />
+                      <stop offset="45%" stop-color="#ffffff" stop-opacity="0" />
+                    </linearGradient>
+                  </defs>
+                  <!-- 3D Extruded Back Rim -->
+                  <rect x="4" y="6" width="40" height="40" rx="11" fill="#46092e" />
+                  <!-- Main Gradient Body -->
+                  <rect x="4" y="4" width="40" height="40" rx="11" fill="url(#igGrad3d)" />
+                  <!-- Top Specular Glass -->
+                  <rect x="4.75" y="4.75" width="38.5" height="38.5" rx="10.25" stroke="url(#igGloss)" stroke-width="1.5" />
+                  <!-- Camera Glyph -->
+                  <rect x="12.5" y="12.5" width="23" height="23" rx="6.5" stroke="#ffffff" stroke-width="2.6" />
+                  <circle cx="24" cy="24" r="5.6" stroke="#ffffff" stroke-width="2.6" />
+                  <circle cx="30.8" cy="17.2" r="1.7" fill="#ffffff" />
+                </svg>
+              </div>
+              <div class="card-body">
+                <h2 class="card-title">INSTAGRAM</h2>
+                <p class="card-desc">Acompanhe nossos conteúdos e novidades.</p>
+              </div>
+              <div class="card-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14" />
+                  <path d="m13 6 6 6-6 6" />
+                </svg>
+              </div>
+            </a>
+          </div>
+
+          <!-- 2. TIKTOK -->
+          <div class="card-reveal" data-side="right">
+            <a
+              class="social-card social-card--tiktok"
+              href="https://www.tiktok.com/@wesleyw17_?lang=pt-br"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="card-icon-wrap" aria-hidden="true">
+                <svg class="platform-svg" viewBox="0 0 48 48" fill="none">
+                  <defs>
+                    <linearGradient id="ttBase" x1="8" y1="4" x2="40" y2="44" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#191b22" />
+                      <stop offset="100%" stop-color="#050507" />
+                    </linearGradient>
+                  </defs>
+                  <!-- 3D Dark Obsidian Tile -->
+                  <rect x="4" y="6" width="40" height="40" rx="11" fill="#000000" />
+                  <rect x="4" y="4" width="40" height="40" rx="11" fill="url(#ttBase)" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" />
+                  <!-- Red Offset Layer -->
+                  <path
+                    d="M28.6 12.2c1.1 2.2 3 3.7 5.3 4.1v4c-2-.1-3.9-.7-5.5-1.7v7.7c0 4.3-3.5 7.7-7.8 7.7-4.3 0-7.7-3.4-7.7-7.7 0-4.2 3.3-7.6 7.5-7.7v4.1c-1.9.1-3.4 1.7-3.4 3.6 0 2 1.6 3.6 3.6 3.6 2 0 3.7-1.5 3.7-3.9V12.2h4.3Z"
+                    transform="translate(1.5, 1.3)"
+                    fill="#FE2C55"
+                  />
+                  <!-- Cyan Offset Layer -->
+                  <path
+                    d="M28.6 12.2c1.1 2.2 3 3.7 5.3 4.1v4c-2-.1-3.9-.7-5.5-1.7v7.7c0 4.3-3.5 7.7-7.8 7.7-4.3 0-7.7-3.4-7.7-7.7 0-4.2 3.3-7.6 7.5-7.7v4.1c-1.9.1-3.4 1.7-3.4 3.6 0 2 1.6 3.6 3.6 3.6 2 0 3.7-1.5 3.7-3.9V12.2h4.3Z"
+                    transform="translate(-1.4, -1.2)"
+                    fill="#25F4EE"
+                  />
+                  <!-- Pure White 3D Foreground Note -->
+                  <path
+                    d="M28.6 12.2c1.1 2.2 3 3.7 5.3 4.1v4c-2-.1-3.9-.7-5.5-1.7v7.7c0 4.3-3.5 7.7-7.8 7.7-4.3 0-7.7-3.4-7.7-7.7 0-4.2 3.3-7.6 7.5-7.7v4.1c-1.9.1-3.4 1.7-3.4 3.6 0 2 1.6 3.6 3.6 3.6 2 0 3.7-1.5 3.7-3.9V12.2h4.3Z"
+                    fill="#FFFFFF"
+                  />
+                </svg>
+              </div>
+              <div class="card-body">
+                <h2 class="card-title">TIKTOK</h2>
+                <p class="card-desc">Curiosidades, cortes e momentos gamer.</p>
+              </div>
+              <div class="card-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14" />
+                  <path d="m13 6 6 6-6 6" />
+                </svg>
+              </div>
+            </a>
+          </div>
+
+          <!-- 3. YOUTUBE -->
+          <div class="card-reveal" data-side="left">
+            <a
+              class="social-card social-card--youtube"
+              href="https://youtube.com/@wesley.w17?si=vMHW6jUd9pSPK1aC"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="card-icon-wrap" aria-hidden="true">
+                <svg class="platform-svg" viewBox="0 0 48 48" fill="none">
+                  <defs>
+                    <linearGradient id="ytRed3d" x1="24" y1="9" x2="24" y2="39" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#ff3b3b" />
+                      <stop offset="48%" stop-color="#ff0000" />
+                      <stop offset="100%" stop-color="#9c0000" />
+                    </linearGradient>
+                    <linearGradient id="ytPlaySilver" x1="20" y1="18" x2="29" y2="30" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#ffffff" />
+                      <stop offset="100%" stop-color="#dce2ea" />
+                    </linearGradient>
+                  </defs>
+                  <!-- 3D Extruded Depth Base -->
+                  <rect x="4" y="11.5" width="40" height="28" rx="9" fill="#540000" />
+                  <!-- Main Glossy Crimson Body -->
+                  <rect x="4" y="9.5" width="40" height="28" rx="9" fill="url(#ytRed3d)" />
+                  <rect x="4.75" y="10.25" width="38.5" height="26.5" rx="8.25" stroke="rgba(255,255,255,0.32)" stroke-width="1.2" />
+                  <!-- Play Triangle with Subtle Shadow -->
+                  <path d="M20.5 18.6L30.5 24.3L20.5 30V18.6Z" fill="rgba(0,0,0,0.35)" transform="translate(0, 1.2)" />
+                  <path d="M20.5 18.2L30.5 23.8L20.5 29.4V18.2Z" fill="url(#ytPlaySilver)" />
+                </svg>
+              </div>
+              <div class="card-body">
+                <h2 class="card-title">YOUTUBE</h2>
+                <p class="card-desc">Gameplays, vídeos e muito mais.</p>
+              </div>
+              <div class="card-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14" />
+                  <path d="m13 6 6 6-6 6" />
+                </svg>
+              </div>
+            </a>
+          </div>
+
+          <!-- 4. TWITCH -->
+          <div class="card-reveal" data-side="right">
+            <a
+              class="social-card social-card--twitch"
+              href="https://m.twitch.tv/wesleyw17_/home"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="card-icon-wrap" aria-hidden="true">
+                <svg class="platform-svg" viewBox="0 0 48 48" fill="none">
+                  <defs>
+                    <linearGradient id="twPurple3d" x1="12" y1="6" x2="36" y2="42" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#b27aff" />
+                      <stop offset="48%" stop-color="#9146ff" />
+                      <stop offset="100%" stop-color="#5a1ec9" />
+                    </linearGradient>
+                  </defs>
+                  <!-- 3D Extruded Back -->
+                  <path
+                    d="M11 8L7 14.5V37.5H15.5V43L21 37.5H26.5L39 25V8H11Z"
+                    transform="translate(0, 2.2)"
+                    fill="#380f87"
+                  />
+                  <!-- Main Twitch Glyph Body -->
+                  <path
+                    d="M11 6.5L7 13V36H15.5V41.5L21 36H26.5L39 23.5V6.5H11Z"
+                    fill="url(#twPurple3d)"
+                    stroke="rgba(255,255,255,0.28)"
+                    stroke-width="1.1"
+                  />
+                  <!-- Inner White Face -->
+                  <path
+                    d="M35.5 22L29.5 28H23.5L18.5 33V28H12.5V10H35.5V22Z"
+                    fill="#ffffff"
+                  />
+                  <!-- Twitch Eyes -->
+                  <rect x="28" y="14.5" width="3.2" height="8.5" rx="0.8" fill="#6426d9" />
+                  <rect x="20.2" y="14.5" width="3.2" height="8.5" rx="0.8" fill="#6426d9" />
+                </svg>
+              </div>
+              <div class="card-body">
+                <h2 class="card-title">TWITCH</h2>
+                <p class="card-desc">Acompanhe nossas transmissões ao vivo.</p>
+              </div>
+              <div class="card-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14" />
+                  <path d="m13 6 6 6-6 6" />
+                </svg>
+              </div>
+            </a>
+          </div>
+
+          <!-- 5. LIVEPIX -->
+          <div class="card-reveal" data-side="left">
+            <a
+              class="social-card social-card--livepix"
+              href="https://livepix.gg/wesleyw17"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="card-icon-wrap" aria-hidden="true">
+                <svg class="platform-svg" viewBox="0 0 48 48" fill="none">
+                  <defs>
+                    <linearGradient id="lpBlue3d" x1="10" y1="6" x2="38" y2="42" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#bddfef" />
+                      <stop offset="45%" stop-color="#52abd5" />
+                      <stop offset="100%" stop-color="#22739e" />
+                    </linearGradient>
+                    <linearGradient id="lpCenter" x1="16" y1="16" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#ffffff" />
+                      <stop offset="100%" stop-color="#bddfef" />
+                    </linearGradient>
+                  </defs>
+                  <!-- 3D Dark Pedestal Rim -->
+                  <rect x="4" y="6" width="40" height="40" rx="11" fill="#04151f" />
+                  <rect x="4" y="4" width="40" height="40" rx="11" fill="#071118" stroke="rgba(82,171,213,0.45)" stroke-width="1.2" />
+                  <!-- LivePix Official Pix-Inspired 4-Diamond Interlocking Emblem (3D Bevel) -->
+                  <g transform="translate(0, 1.4)" opacity="0.45">
+                    <path d="M24 10.5L28.6 15.1L24 19.7L19.4 15.1L24 10.5Z" fill="#083047" />
+                    <path d="M24 28.3L28.6 32.9L24 37.5L19.4 32.9L24 28.3Z" fill="#083047" />
+                    <path d="M15.1 19.4L19.7 24L15.1 28.6L10.5 24L15.1 19.4Z" fill="#083047" />
+                    <path d="M32.9 19.4L37.5 24L32.9 28.6L28.3 24L32.9 19.4Z" fill="#083047" />
+                  </g>
+                  <!-- Top Diamond -->
+                  <rect x="20.4" y="11.4" width="7.2" height="7.2" rx="1.8" transform="rotate(45 24 15)" fill="url(#lpBlue3d)" />
+                  <!-- Bottom Diamond -->
+                  <rect x="20.4" y="29.4" width="7.2" height="7.2" rx="1.8" transform="rotate(45 24 33)" fill="url(#lpBlue3d)" />
+                  <!-- Left Diamond -->
+                  <rect x="11.4" y="20.4" width="7.2" height="7.2" rx="1.8" transform="rotate(45 15 24)" fill="url(#lpBlue3d)" />
+                  <!-- Right Diamond -->
+                  <rect x="29.4" y="20.4" width="7.2" height="7.2" rx="1.8" transform="rotate(45 33 24)" fill="url(#lpBlue3d)" />
+                  <!-- Luminous Center Core -->
+                  <rect x="21" y="21" width="6" height="6" rx="1.5" transform="rotate(45 24 24)" fill="url(#lpCenter)" />
+                </svg>
+              </div>
+              <div class="card-body">
+                <h2 class="card-title">LIVEPIX</h2>
+                <p class="card-desc">Apoie nosso conteúdo e fortaleça o canal.</p>
+              </div>
+              <div class="card-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14" />
+                  <path d="m13 6 6 6-6 6" />
+                </svg>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Elegant Footer -->
+    <footer class="site-footer">
+      <div class="footer-glow-line" aria-hidden="true"></div>
+      <div class="footer-brand">
+        <img
+          src="https://i.postimg.cc/YCL9gCPs/A33A2734-50D0-49A5-8F24-2B2BD959E8AC.png"
+          alt="W17"
+          class="footer-logo"
+          referrerpolicy="no-referrer"
+          loading="lazy"
+          onerror="this.style.display='none'"
+        />
+        <p class="footer-copy">© 2026 W17 — Todos os direitos reservados.</p>
+      </div>
+    </footer>
+
+    <!-- Discreet 3D Metallic Back to Top Button -->
+    <button id="back-to-top" type="button" aria-label="Voltar ao topo" title="Voltar ao topo">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 19V5" />
+        <path d="m5 12 7-7 7 7" />
+      </svg>
+    </button>
+
+    <script>
+      (function () {
+        'use strict';
+
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const isTouchDevice = window.matchMedia('(hover: none)').matches || 'ontouchstart' in window;
+
+        /* -------------------------------------------------------
+           1. PRELOADER W17 & CINEMATIC REVEAL
+        ------------------------------------------------------- */
+        const preloader = document.getElementById('w17-preloader');
+        function unlockSite() {
+          document.body.classList.add('is-ready');
+          if (preloader) {
+            preloader.classList.add('is-done');
+            window.setTimeout(() => {
+              if (preloader.parentNode) preloader.parentNode.removeChild(preloader);
+            }, 700);
+          }
+        }
+
+        if (prefersReducedMotion) {
+          unlockSite();
+        } else {
+          const minDelay = 820;
+          const startTime = performance.now();
+          const trigger = () => {
+            const elapsed = performance.now() - startTime;
+            const wait = Math.max(0, minDelay - elapsed);
+            window.setTimeout(unlockSite, wait);
+          };
+          if (document.readyState === 'complete') {
+            trigger();
+          } else {
+            window.addEventListener('load', trigger, { once: true });
+            window.setTimeout(unlockSite, 1600);
+          }
+        }
+
+        /* -------------------------------------------------------
+           2. SCROLL PROGRESS BAR, PARALLAX, BACK TO TOP & HUD
+        ------------------------------------------------------- */
+        const progressBar = document.getElementById('scroll-progress-bar');
+        const backToTopBtn = document.getElementById('back-to-top');
+        const logoParallax = document.getElementById('logo-parallax');
+        const hudLeftInd = document.getElementById('hud-left-ind');
+        const hudRightInd = document.getElementById('hud-right-ind');
+
+        let latestScrollY = window.scrollY || 0;
+        let scrollVelocity = 0;
+        let lastMeasuredY = latestScrollY;
+        let scrollTicking = false;
+
+        function updateScrollEffects() {
+          scrollTicking = false;
+          const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          const progress = Math.min(1, Math.max(0, latestScrollY / maxScroll));
+
+          if (progressBar) {
+            progressBar.style.transform = 'scaleX(' + progress.toFixed(4) + ')';
+          }
+
+          if (backToTopBtn) {
+            if (latestScrollY > 240) {
+              backToTopBtn.classList.add('is-shown');
+            } else {
+              backToTopBtn.classList.remove('is-shown');
+            }
+          }
+
+          if (!prefersReducedMotion) {
+            if (logoParallax) {
+              const offset = Math.min(80, latestScrollY * 0.18);
+              const scale = Math.max(0.92, 1 - latestScrollY * 0.00022);
+              logoParallax.style.transform = 'translate3d(0,' + offset.toFixed(1) + 'px,0) scale(' + scale.toFixed(4) + ')';
+            }
+
+            const hudTravel = progress * 212;
+            if (hudLeftInd) hudLeftInd.style.transform = 'translate3d(0,' + hudTravel.toFixed(1) + 'px,0)';
+            if (hudRightInd) hudRightInd.style.transform = 'translate3d(0,' + hudTravel.toFixed(1) + 'px,0)';
+          }
+        }
+
+        window.addEventListener(
+          'scroll',
+          () => {
+            latestScrollY = window.scrollY || 0;
+            scrollVelocity = Math.min(40, Math.abs(latestScrollY - lastMeasuredY));
+            lastMeasuredY = latestScrollY;
+            if (!scrollTicking) {
+              scrollTicking = true;
+              window.requestAnimationFrame(updateScrollEffects);
+            }
+          },
+          { passive: true }
+        );
+        updateScrollEffects();
+
+        if (backToTopBtn) {
+          backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+              top: 0,
+              behavior: prefersReducedMotion ? 'auto' : 'smooth',
+            });
+          });
+        }
+
+        /* -------------------------------------------------------
+           3. INTERSECTION OBSERVER — ALTERNATING 3D SCROLL REVEAL
+        ------------------------------------------------------- */
+        const revealEls = document.querySelectorAll('.card-reveal');
+        if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+          const observer = new IntersectionObserver(
+            (entries, obs) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  obs.unobserve(entry.target);
+                }
+              });
+            },
+            {
+              root: null,
+              rootMargin: '0px 0px -8% 0px',
+              threshold: 0.14,
+            }
+          );
+
+          revealEls.forEach((el, idx) => {
+            el.style.transitionDelay = (idx * 75) + 'ms';
+            observer.observe(el);
+          });
+        } else {
+          revealEls.forEach((el) => el.classList.add('is-visible'));
+        }
+
+        /* -------------------------------------------------------
+           4. 3D MOUSE TILT & SPECULAR SPOTLIGHT ON CARDS
+        ------------------------------------------------------- */
+        if (!prefersReducedMotion && !isTouchDevice) {
+          const cards = document.querySelectorAll('.social-card');
+          cards.forEach((card) => {
+            card.addEventListener('pointermove', (e) => {
+              const rect = card.getBoundingClientRect();
+              const x = e.clientX - rect.left;
+              const y = e.clientY - rect.top;
+              const px = x / rect.width;
+              const py = y / rect.height;
+
+              const rotateY = (px - 0.5) * 9;
+              const rotateX = (0.5 - py) * 7;
+
+              card.style.setProperty('--rx', rotateX.toFixed(2) + 'deg');
+              card.style.setProperty('--ry', rotateY.toFixed(2) + 'deg');
+              card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+              card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+            });
+
+            card.addEventListener('pointerleave', () => {
+              card.style.setProperty('--rx', '0deg');
+              card.style.setProperty('--ry', '0deg');
+            });
+          });
+        }
+
+        /* -------------------------------------------------------
+           5. 3D MOTION GRAPHICS BACKGROUND ENGINE (CANVAS 2D)
+              - Falling 3D Dual-Analog Controllers (multi-axis)
+              - 3D Geometric Gaming Symbols (no emojis)
+              - Floating Red Particles & Luminous Sparks + Trails
+              - Energy Waves & Tech Perspective Lines
+              - Depth Luminous Bokeh Points
+        ------------------------------------------------------- */
+        const canvas = document.getElementById('bg-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d', { alpha: true });
+        if (!ctx) return;
+
+        let width = 0;
+        let height = 0;
+        let dpr = 1;
+
+        function resizeCanvas() {
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = window.innerWidth;
+          height = window.innerHeight;
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas, { passive: true });
+
+        // 3D Vector Math Helpers
+        function rotatePoint(p, rx, ry, rz) {
+          let x = p[0];
+          let y = p[1];
+          let z = p[2];
+
+          // Rotate X
+          const cosX = Math.cos(rx);
+          const sinX = Math.sin(rx);
+          const y1 = y * cosX - z * sinX;
+          const z1 = y * sinX + z * cosX;
+          y = y1;
+          z = z1;
+
+          // Rotate Y
+          const cosY = Math.cos(ry);
+          const sinY = Math.sin(ry);
+          const x2 = x * cosY + z * sinY;
+          const z2 = -x * sinY + z * cosY;
+          x = x2;
+          z = z2;
+
+          // Rotate Z
+          const cosZ = Math.cos(rz);
+          const sinZ = Math.sin(rz);
+          const x3 = x * cosZ - y * sinZ;
+          const y3 = x * sinZ + y * cosZ;
+
+          return [x3, y3, z];
+        }
+
+        function project3D(p, cx, cy, scale, focal) {
+          const dist = focal + p[2];
+          const f = focal / Math.max(80, dist);
+          return [cx + p[0] * scale * f, cy + p[1] * scale * f, p[2], f];
+        }
+
+        // Authentic 3D Dual-Analog Gamepad Mesh Geometry
+        const CONTROLLER_FRONT = [
+          [-0.95, -0.45, 0.18],
+          [-0.45, -0.52, 0.18],
+          [0.45, -0.52, 0.18],
+          [0.95, -0.45, 0.18],
+          [1.22, 0.08, 0.16],
+          [1.14, 0.72, 0.12],
+          [0.72, 0.76, 0.12],
+          [0.42, 0.24, 0.18],
+          [-0.42, 0.24, 0.18],
+          [-0.72, 0.76, 0.12],
+          [-1.14, 0.72, 0.12],
+          [-1.22, 0.08, 0.16],
+        ];
+
+        const CONTROLLER_BACK = CONTROLLER_FRONT.map((v) => [v[0] * 0.94, v[1] * 0.94, -0.22]);
+
+        function draw3DController(ctrl) {
+          const { x, y, z, rx, ry, rz, size, alpha } = ctrl;
+          const focal = 420;
+          const projF = CONTROLLER_FRONT.map((v) =>
+            project3D(rotatePoint(v, rx, ry, rz), x, y, size, focal)
+          );
+          const projB = CONTROLLER_BACK.map((v) =>
+            project3D(rotatePoint(v, rx, ry, rz), x, y, size, focal)
+          );
+
+          // Determine front-facing orientation normal Z
+          const n = rotatePoint([0, 0, 1], rx, ry, rz);
+          const facingFront = n[2] >= 0;
+          const specular = Math.max(0, Math.abs(n[2]) * 0.6 + (n[1] * -0.4));
+
+          ctx.save();
+          ctx.globalAlpha = alpha;
+
+          // Back chassis silhouette for 3D extrusion thickness
+          ctx.beginPath();
+          projB.forEach((pt, idx) => (idx === 0 ? ctx.moveTo(pt[0], pt[1]) : ctx.lineTo(pt[0], pt[1])));
+          ctx.closePath();
+          ctx.fillStyle = '#07070b';
+          ctx.fill();
+          ctx.lineWidth = 1;
+          ctx.strokeStyle = 'rgba(180, 195, 210, 0.22)';
+          ctx.stroke();
+
+          // Side extrusion ribs connecting front & back
+          ctx.beginPath();
+          for (let i = 0; i < projF.length; i++) {
+            ctx.moveTo(projF[i][0], projF[i][1]);
+            ctx.lineTo(projB[i][0], projB[i][1]);
+          }
+          ctx.strokeStyle = 'rgba(255, 26, 43, 0.26)';
+          ctx.lineWidth = 0.9;
+          ctx.stroke();
+
+          // Front black-piano metallic face
+          const frontPoly = facingFront ? projF : projB;
+          ctx.beginPath();
+          frontPoly.forEach((pt, idx) => (idx === 0 ? ctx.moveTo(pt[0], pt[1]) : ctx.lineTo(pt[0], pt[1])));
+          ctx.closePath();
+
+          const g = ctx.createLinearGradient(
+            frontPoly[0][0],
+            frontPoly[1][1],
+            frontPoly[5][0],
+            frontPoly[5][1]
+          );
+          const shine = Math.round(22 + specular * 36);
+          g.addColorStop(0, 'rgb(' + (shine + 12) + ',' + (shine + 14) + ',' + (shine + 22) + ')');
+          g.addColorStop(0.5, '#0b0b11');
+          g.addColorStop(1, '#040407');
+          ctx.fillStyle = g;
+          ctx.fill();
+
+          // Metallic rim highlight
+          ctx.lineWidth = 1.25;
+          ctx.strokeStyle = 'rgba(220, 228, 238, 0.42)';
+          ctx.stroke();
+
+          if (facingFront) {
+            // Neon Red Touchpad Light Bar
+            const ledA = project3D(rotatePoint([-0.36, -0.36, 0.2], rx, ry, rz), x, y, size, focal);
+            const ledB = project3D(rotatePoint([0.36, -0.36, 0.2], rx, ry, rz), x, y, size, focal);
+            const ledC = project3D(rotatePoint([0.32, -0.04, 0.2], rx, ry, rz), x, y, size, focal);
+            const ledD = project3D(rotatePoint([-0.32, -0.04, 0.2], rx, ry, rz), x, y, size, focal);
+
+            ctx.beginPath();
+            ctx.moveTo(ledA[0], ledA[1]);
+            ctx.lineTo(ledB[0], ledB[1]);
+            ctx.lineTo(ledC[0], ledC[1]);
+            ctx.lineTo(ledD[0], ledD[1]);
+            ctx.closePath();
+            ctx.fillStyle = 'rgba(18, 18, 26, 0.9)';
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(255, 28, 46, 0.92)';
+            ctx.lineWidth = 1.4;
+            ctx.stroke();
+
+            // Twin 3D Analog Thumbsticks with Crimson LED Ring
+            const stickL = project3D(rotatePoint([-0.36, 0.14, 0.28], rx, ry, rz), x, y, size, focal);
+            const stickR = project3D(rotatePoint([0.36, 0.14, 0.28], rx, ry, rz), x, y, size, focal);
+            const stickRadius = Math.max(3, size * 0.14 * stickL[3]);
+
+            [stickL, stickR].forEach((st) => {
+              ctx.beginPath();
+              ctx.arc(st[0], st[1], stickRadius, 0, Math.PI * 2);
+              ctx.fillStyle = '#14151e';
+              ctx.fill();
+              ctx.lineWidth = 1.3;
+              ctx.strokeStyle = 'rgba(255, 26, 43, 0.85)';
+              ctx.stroke();
+            });
+
+            // D-Pad Cross (Left)
+            const dCenter = [-0.72, -0.14, 0.21];
+            const dH1 = project3D(rotatePoint([dCenter[0] - 0.16, dCenter[1], dCenter[2]], rx, ry, rz), x, y, size, focal);
+            const dH2 = project3D(rotatePoint([dCenter[0] + 0.16, dCenter[1], dCenter[2]], rx, ry, rz), x, y, size, focal);
+            const dV1 = project3D(rotatePoint([dCenter[0], dCenter[1] - 0.16, dCenter[2]], rx, ry, rz), x, y, size, focal);
+            const dV2 = project3D(rotatePoint([dCenter[0], dCenter[1] + 0.16, dCenter[2]], rx, ry, rz), x, y, size, focal);
+            ctx.beginPath();
+            ctx.moveTo(dH1[0], dH1[1]);
+            ctx.lineTo(dH2[0], dH2[1]);
+            ctx.moveTo(dV1[0], dV1[1]);
+            ctx.lineTo(dV2[0], dV2[1]);
+            ctx.strokeStyle = 'rgba(210, 220, 232, 0.72)';
+            ctx.lineWidth = Math.max(1.5, size * 0.065);
+            ctx.lineCap = 'round';
+            ctx.stroke();
+
+            // 4 Illuminated Face Buttons (Right)
+            const btnOffsets = [
+              [0.72, -0.28],
+              [0.86, -0.14],
+              [0.72, 0.0],
+              [0.58, -0.14],
+            ];
+            btnOffsets.forEach((b, bi) => {
+              const bp = project3D(rotatePoint([b[0], b[1], 0.21], rx, ry, rz), x, y, size, focal);
+              ctx.beginPath();
+              ctx.arc(bp[0], bp[1], Math.max(1.5, size * 0.048), 0, Math.PI * 2);
+              ctx.fillStyle = bi % 2 === 0 ? 'rgba(255, 26, 43, 0.92)' : 'rgba(215, 224, 236, 0.85)';
+              ctx.fill();
+            });
+          } else {
+            // Back red trigger vents when controller flips 180deg
+            const ventL = project3D(rotatePoint([-0.55, -0.1, -0.24], rx, ry, rz), x, y, size, focal);
+            const ventR = project3D(rotatePoint([0.55, -0.1, -0.24], rx, ry, rz), x, y, size, focal);
+            ctx.beginPath();
+            ctx.moveTo(ventL[0], ventL[1]);
+            ctx.lineTo(ventR[0], ventR[1]);
+            ctx.strokeStyle = 'rgba(255, 26, 43, 0.45)';
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+          }
+
+          ctx.restore();
+        }
+
+        // Scene Entity Pools
+        const isSmallScreen = width < 640;
+        const controllerCount = isSmallScreen ? 5 : 9;
+        const symbolCount = isSmallScreen ? 8 : 14;
+        const bokehCount = isSmallScreen ? 28 : 48;
+        const emberCount = isSmallScreen ? 26 : 42;
+        const sparkCount = isSmallScreen ? 10 : 18;
+
+        const controllers = Array.from({ length: controllerCount }, (_, i) => {
+          const depth = 0.35 + (i / controllerCount) * 0.65; // 0.35 (far) -> 1.0 (near)
+          return {
+            x: Math.random() * width,
+            y: Math.random() * height,
+            z: depth,
+            size: (isSmallScreen ? 22 : 28) * depth + 10,
+            alpha: 0.14 + depth * 0.24,
+            vy: 0.18 + depth * 0.36,
+            vx: (Math.random() - 0.5) * 0.14,
+            rx: Math.random() * Math.PI * 2,
+            ry: Math.random() * Math.PI * 2,
+            rz: Math.random() * Math.PI * 2,
+            vrx: (Math.random() - 0.5) * 0.009 + 0.003,
+            vry: (Math.random() - 0.5) * 0.011 + 0.004,
+            vrz: (Math.random() - 0.5) * 0.007,
+          };
+        });
+
+        // Floating geometric gamer symbols (cross, circle, triangle, square)
+        const symbolTypes = ['cross', 'circle', 'triangle', 'square'];
+        const symbols = Array.from({ length: symbolCount }, (_, i) => ({
+          type: symbolTypes[i % symbolTypes.length],
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: 6 + Math.random() * 8,
+          alpha: 0.1 + Math.random() * 0.18,
+          vy: -(0.12 + Math.random() * 0.24),
+          vx: (Math.random() - 0.5) * 0.16,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.012,
+          isRed: i % 2 === 0,
+        }));
+
+        // Luminous depth points
+        const bokehNodes = Array.from({ length: bokehCount }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: 0.8 + Math.random() * 2.1,
+          depth: 0.2 + Math.random() * 0.8,
+          isRed: Math.random() < 0.45,
+          phase: Math.random() * Math.PI * 2,
+        }));
+
+        // Floating crimson embers
+        const embers = Array.from({ length: emberCount }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: 1.1 + Math.random() * 2.2,
+          vy: -(0.28 + Math.random() * 0.55),
+          driftFreq: 0.012 + Math.random() * 0.02,
+          driftAmp: 0.25 + Math.random() * 0.45,
+          phase: Math.random() * Math.PI * 2,
+          alpha: 0.28 + Math.random() * 0.55,
+        }));
+
+        // Fast luminous sparks with short red light trails
+        const sparks = Array.from({ length: sparkCount }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 1.4,
+          vy: -(0.9 + Math.random() * 1.6),
+          len: 8 + Math.random() * 14,
+          alpha: 0.35 + Math.random() * 0.55,
+        }));
+
+        function drawGamerSymbol(sym) {
+          ctx.save();
+          ctx.translate(sym.x, sym.y);
+          ctx.rotate(sym.rot);
+          ctx.globalAlpha = sym.alpha;
+          ctx.lineWidth = 1.35;
+          ctx.strokeStyle = sym.isRed ? '#ff2a3c' : '#c6d0dc';
+
+          const s = sym.r;
+          ctx.beginPath();
+          if (sym.type === 'circle') {
+            ctx.arc(0, 0, s, 0, Math.PI * 2);
+          } else if (sym.type === 'square') {
+            ctx.rect(-s * 0.82, -s * 0.82, s * 1.64, s * 1.64);
+          } else if (sym.type === 'triangle') {
+            ctx.moveTo(0, -s);
+            ctx.lineTo(s * 0.9, s * 0.78);
+            ctx.lineTo(-s * 0.9, s * 0.78);
+            ctx.closePath();
+          } else {
+            ctx.moveTo(-s * 0.75, -s * 0.75);
+            ctx.lineTo(s * 0.75, s * 0.75);
+            ctx.moveTo(s * 0.75, -s * 0.75);
+            ctx.lineTo(-s * 0.75, s * 0.75);
+          }
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        function drawEnergyWavesAndTechLines(time) {
+          ctx.save();
+          // Subtle perspective cyber lines along edges
+          ctx.strokeStyle = 'rgba(255, 26, 43, 0.08)';
+          ctx.lineWidth = 1;
+          const horizonY = height * 0.78;
+          for (let i = -3; i <= 3; i++) {
+            ctx.beginPath();
+            ctx.moveTo(width * 0.5 + i * 38, horizonY);
+            ctx.lineTo(width * 0.5 + i * 260, height + 30);
+            ctx.stroke();
+          }
+
+          // Flowing red energy waves
+          for (let w = 0; w < 2; w++) {
+            ctx.beginPath();
+            const baseY = height * (0.36 + w * 0.34);
+            const amp = 22 + w * 12;
+            const freq = 0.0045 - w * 0.0012;
+            const speed = time * (0.0008 + w * 0.0004);
+            for (let x = 0; x <= width; x += 24) {
+              const y = baseY + Math.sin(x * freq + speed) * amp + Math.cos(x * 0.002 - speed) * 10;
+              if (x === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+            ctx.strokeStyle = w === 0 ? 'rgba(255, 26, 43, 0.11)' : 'rgba(205, 215, 228, 0.06)';
+            ctx.lineWidth = 1.1;
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        let rafId = null;
+        function renderFrame(time) {
+          ctx.clearRect(0, 0, width, height);
+
+          scrollVelocity *= 0.92;
+          const scrollBoost = scrollVelocity * 0.18;
+
+          // 1. Tech lines & energy waves
+          drawEnergyWavesAndTechLines(time);
+
+          // 2. Depth bokeh points
+          bokehNodes.forEach((b) => {
+            const pulse = 0.5 + 0.5 * Math.sin(time * 0.0015 + b.phase);
+            const py = ((b.y - latestScrollY * b.depth * 0.18) % height + height) % height;
+            ctx.beginPath();
+            ctx.arc(b.x, py, b.r, 0, Math.PI * 2);
+            ctx.fillStyle = b.isRed
+              ? 'rgba(255, 36, 54, ' + (0.14 + pulse * 0.32).toFixed(2) + ')'
+              : 'rgba(220, 230, 240, ' + (0.08 + pulse * 0.2).toFixed(2) + ')';
+            ctx.fill();
+          });
+
+          // 3. Floating gamer symbols
+          symbols.forEach((sym) => {
+            sym.y += sym.vy - scrollBoost * 0.25;
+            sym.x += sym.vx;
+            sym.rot += sym.vrot;
+            if (sym.y < -30) {
+              sym.y = height + 30;
+              sym.x = Math.random() * width;
+            }
+            if (sym.x < -30) sym.x = width + 30;
+            if (sym.x > width + 30) sym.x = -30;
+            drawGamerSymbol(sym);
+          });
+
+          // 4. Falling & multi-axis spinning 3D controllers (depth sorted)
+          controllers.forEach((ctrl) => {
+            ctrl.y += ctrl.vy + scrollBoost * ctrl.z * 0.4;
+            ctrl.x += ctrl.vx;
+            ctrl.rx += ctrl.vrx;
+            ctrl.ry += ctrl.vry;
+            ctrl.rz += ctrl.vrz;
+
+            if (ctrl.y > height + 80) {
+              ctrl.y = -80;
+              ctrl.x = Math.random() * width;
+            }
+            if (ctrl.x < -80) ctrl.x = width + 80;
+            if (ctrl.x > width + 80) ctrl.x = -80;
+
+            draw3DController(ctrl);
+          });
+
+          // 5. Floating crimson particles
+          embers.forEach((em) => {
+            em.phase += em.driftFreq;
+            em.y += em.vy - scrollBoost * 0.35;
+            em.x += Math.sin(em.phase) * em.driftAmp;
+            if (em.y < -10) {
+              em.y = height + 10;
+              em.x = Math.random() * width;
+            }
+            ctx.beginPath();
+            ctx.arc(em.x, em.y, em.r, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(255, 34, 52, ' + em.alpha + ')';
+            ctx.fill();
+          });
+
+          // 6. Luminous sparks & crimson light trails
+          sparks.forEach((sp) => {
+            const speedMul = 1 + scrollBoost * 0.55;
+            sp.x += sp.vx * speedMul;
+            sp.y += sp.vy * speedMul;
+            if (sp.y < -40 || sp.x < -40 || sp.x > width + 40) {
+              sp.x = Math.random() * width;
+              sp.y = height + 20;
+            }
+            ctx.beginPath();
+            ctx.moveTo(sp.x, sp.y);
+            ctx.lineTo(sp.x - sp.vx * sp.len, sp.y - sp.vy * sp.len);
+            const sg = ctx.createLinearGradient(
+              sp.x,
+              sp.y,
+              sp.x - sp.vx * sp.len,
+              sp.y - sp.vy * sp.len
+            );
+            sg.addColorStop(0, 'rgba(255, 175, 180, ' + sp.alpha + ')');
+            sg.addColorStop(0.4, 'rgba(255, 26, 43, ' + sp.alpha * 0.8 + ')');
+            sg.addColorStop(1, 'rgba(255, 26, 43, 0)');
+            ctx.strokeStyle = sg;
+            ctx.lineWidth = 1.35;
+            ctx.stroke();
+          });
+
+          rafId = window.requestAnimationFrame(renderFrame);
+        }
+
+        if (prefersReducedMotion) {
+          // Render a single crisp static atmospheric frame for reduced motion users
+          renderFrame(0);
+          window.cancelAnimationFrame(rafId);
+        } else {
+          rafId = window.requestAnimationFrame(renderFrame);
+        }
+      })();
+    </script>
+  </body>
+</html>
